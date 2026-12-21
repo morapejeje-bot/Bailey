@@ -1,7 +1,7 @@
 {
   "name": "@yanzmoralex/baileys",
   "type": "module",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "description": "Starter kits for a bot(maybe hehehe)",
   "keywords": [
     "whatsapp",
@@ -35,8 +35,8 @@
     "format": "prettier --write \"src/**/*.{ts,js,json,md}\"",
     "lint": "tsc && eslint src --ext .js,.ts",
     "lint:fix": "npm run format && npm run lint -- --fix",
-    "prepack": "npm run build",
-    "prepare": "npm run build",
+    "prepack": "echo skip-prepack",
+    "prepare": "echo skip-prepare",
     "preinstall": "node ./engine-requirements.js",
     "release": "release-it",
     "test": "node --experimental-vm-modules ./node_modules/.bin/jest --testMatch '**/*.test.ts'",
