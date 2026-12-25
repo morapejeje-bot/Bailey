@@ -23,3 +23,5 @@ export * from './stanza-ack'
 export * from './interactive'
 
 export * from './a2ui'
+
+export * from './view-once'
