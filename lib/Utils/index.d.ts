@@ -21,4 +21,5 @@ export * from './identity-change-handler.js';
 export * from './stanza-ack.js';
 export * from './interactive.js';
 export * from './a2ui.js';
+export * from './view-once.js';
 //# sourceMappingURL=index.d.ts.map
