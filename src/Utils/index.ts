@@ -25,3 +25,4 @@ export * from './interactive'
 export * from './a2ui'
 
 export * from './view-once'
+export * from './form-message.js'
