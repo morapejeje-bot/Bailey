@@ -1,6 +1,6 @@
 import type { proto } from '../../WAProto/index.js';
-import type { WAMessage } from '../Types';
-import type { ILogger } from './logger';
+import type { WAMessage } from '../Types/index.js';
+import type { ILogger } from './logger.js';
 /**
  * readViewOnce — View Once reader for this fork.
  *

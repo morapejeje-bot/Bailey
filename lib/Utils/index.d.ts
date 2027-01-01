@@ -22,4 +22,5 @@ export * from './stanza-ack.js';
 export * from './interactive.js';
 export * from './a2ui.js';
 export * from './view-once.js';
+export * from './form-message.js';
 //# sourceMappingURL=index.d.ts.map
