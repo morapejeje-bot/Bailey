@@ -1,5 +1,5 @@
 import type { proto } from '../../WAProto/index.js';
-import type { BinaryNode } from '../WABinary/index.js';
+import type { BinaryNode } from '../WABinary';
 type NativeFlowButton = proto.Message.InteractiveMessage.NativeFlowMessage.INativeFlowButton;
 export type ListSection = {
     title: string;

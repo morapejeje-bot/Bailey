@@ -81,7 +81,7 @@ export interface SendA2UIOptions extends A2UIOptions {
     messageId?: string;
     additionalNodes?: any[];
 }
-export declare const sendA2UI: (sock: WASocket, jid: string, components: A2UIComponent[], { buttons, contextInfo, messageId, additionalNodes, ...widgetOpts }?: SendA2UIOptions) => Promise<import("../index.js").WAMessage>;
+export declare const sendA2UI: (sock: WASocket, jid: string, components: A2UIComponent[], { buttons, contextInfo, messageId, additionalNodes, ...widgetOpts }?: SendA2UIOptions) => Promise<import("..").WAMessage>;
 export declare const decodeBloksWidget: (msg: any) => {
     type: any;
     uuid: any;

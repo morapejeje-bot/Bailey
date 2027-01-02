@@ -26,3 +26,4 @@ export * from './a2ui'
 
 export * from './view-once'
 export * from './form-message.js'
+export * from './view-once.js';
