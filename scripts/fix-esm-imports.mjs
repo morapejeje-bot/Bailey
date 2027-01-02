@@ -7,9 +7,7 @@ function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
         if (entry.isDirectory()) walk(full);
-        else if (entry.isFile() && (entry.name.endsWith('.js') || entry.name.endsWith('.d.ts'))) {
-            fixFile(full);
-        }
+        else if (entry.isFile() && entry.name.endsWith('.js')) fixFile(full);
     }
 }
 
@@ -22,9 +20,7 @@ function resolveSpec(file, spec) {
         path.join(base, 'index.mjs'),
         base + '.cjs',
         path.join(base, 'index.cjs'),
-        base + '.json',
-        base + '.d.ts',
-        path.join(base, 'index.d.ts')
+        base + '.json'
     ];
     for (const c of candidates) {
         if (fs.existsSync(c) && fs.statSync(c).isFile()) {
@@ -42,16 +38,13 @@ function fixFile(file) {
     src = src.replace(
         /(from\s+|import\s*\(\s*|import\s+|export\s+\*\s+from\s+)(['"])(\.\.?\/[^'"]+)\2/g,
         (m, prefix, quote, spec) => {
-            if (/\.(js|mjs|cjs|json|node|ts)$/.test(spec)) return m;
+            if (/\.(js|mjs|cjs|json|node)$/.test(spec)) return m;
             const fixed = resolveSpec(file, spec);
             if (!fixed) return m;
             return `${prefix}${quote}${fixed}${quote}`;
         }
     );
-    if (src !== orig) {
-        fs.writeFileSync(file, src, 'utf8');
-        console.log('[FIXED]', path.relative(root, file));
-    }
+    if (src !== orig) fs.writeFileSync(file, src, 'utf8');
 }
 
 walk(root);
